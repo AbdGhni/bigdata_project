@@ -33,6 +33,7 @@ git clone https://github.com/<compte>/bigdata_project.git && cd bigdata_project
 pip install -r src/requirements.txt
 bash src/run_all.sh            # étapes 1 à 6 (sans benchmarks)
 BENCH=1 bash src/run_all.sh 5  # benchmarks pandas / DuckDB / Spark, x1 x10 x100 (~10 min)
+python src/06_export_csv.py    # export CSV des tables gold dans reports/csv/
 ```
 Étapes : 1 ConfigMaps + Secret k8s | 2 Job `agb-ingest-bronze` (téléchargement -> S3 bronze) | 3 Spark : `01_quality_report.py`, `02_silver.py`, `03_gold.py` | 4 Job `agb-verify-duckdb` (vérification indépendante, sortie `VERIFICATION OK`) | 5 benchmarks | 6 copie des logs sur S3.
 
